@@ -1,0 +1,285 @@
+/* ── Variables — exact iLearn tokens ─────────────── */
+:root {
+  --red:         #cc0000;
+  --red-dk:      #c62828;
+  --blue:        #1565c0;
+  --dark:        #1a1a2e;
+  --bg:          #f5f5f5;
+  --white:       #ffffff;
+  --border:      #e0e0e0;
+  --border-dash: #f0f0f0;
+  --text:        #212121;
+  --muted:       #757575;
+  --nav-h:       52px;
+  --font:        "Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Navbar — iLearn .navbar ────────────────────── */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  background: var(--white);
+  border-bottom: 2px solid var(--red);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 32px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08);
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 36px; height: 36px;
+  background: var(--red);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 900; font-size: .85rem;
+}
+.logo-label { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.logo-label strong { display: block; color: var(--text); font-size: 14px; }
+
+/* Nav items — greyed out since site is down */
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  flex: 1;
+}
+.nav-menu li a {
+  display: block;
+  padding: 8px 14px;
+  font-size: 14px;
+  color: var(--muted);
+  border-radius: 4px;
+  text-decoration: none;
+  cursor: default;
+  pointer-events: none;
+  opacity: .5;
+}
+.nav-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 13px;
+  opacity: .5;
+}
+
+/* ── Page wrapper — iLearn .page-wrapper ────────── */
+.page-wrapper {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 0;
+  flex: 1;
+}
+
+/* ── Section title — iLearn .section-title ──────── */
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  padding-left: 10px;
+  border-left: 4px solid var(--red);
+  margin-bottom: 16px;
+}
+
+/* ── Main content card — iLearn .main-content ───── */
+.main-content {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
+}
+
+/* ── Notice card — iLearn .notice-card ──────────── */
+.notice-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+}
+
+.notice-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.notice-icon {
+  width: 36px; height: 36px;
+  background: var(--blue);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 18px;
+  flex-shrink: 0;
+}
+.notice-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.notice-body {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+/* List items — iLearn style with dashed borders */
+.notice-list {
+  list-style: none;
+}
+.notice-list li {
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--border-dash);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.notice-list li:last-child { border-bottom: none; }
+
+/* ── Refresh area ───────────────────────────────── */
+.refresh-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 4px;
+  flex-wrap: wrap;
+}
+.refresh-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--red); color: #fff; border: none;
+  border-radius: 4px; padding: 7px 18px;
+  font-size: 14px; font-weight: 600;
+  font-family: var(--font);
+  cursor: pointer; transition: background .15s;
+}
+.refresh-btn:hover { background: var(--red-dk); }
+.refresh-btn .spin { display: inline-block; }
+.refresh-btn.loading .spin { animation: spin .6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.cd-note { font-size: 13px; color: var(--muted); }
+.cd-note strong { color: var(--red); }
+
+/* ── Dog lane — full width ──────────────────────── */
+.lane {
+  width: 100%;
+  position: relative;
+  height: 160px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  margin-top: 20px;
+}
+.ground {
+  position: absolute;
+  bottom: 22px;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--border);
+}
+
+/* Paw prints — spawned by JS */
+.paw {
+  position: absolute;
+  bottom: 4px;
+  font-size: .6rem;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 1.8s ease;
+}
+.paw.show { opacity: .4; }
+
+/* Dog runner */
+.dog-runner {
+  position: absolute;
+  bottom: 24px;
+  animation: run-across 7s linear infinite;
+}
+@keyframes run-across {
+  from { left: -220px; }
+  to   { left: calc(100% + 20px); }
+}
+.dog-runner svg {
+  animation: body-bounce .35s ease-in-out infinite alternate;
+}
+@keyframes body-bounce {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-5px); }
+}
+
+/* Leg swing around hip (top of rect) */
+.leg-a {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: swing-a .35s ease-in-out infinite alternate;
+}
+.leg-b {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: swing-b .35s ease-in-out infinite alternate;
+}
+@keyframes swing-a { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+@keyframes swing-b { from { transform: rotate(28deg); }  to { transform: rotate(-28deg); } }
+
+/* Ear */
+.ear {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: ear-fl .5s ease-in-out infinite alternate;
+}
+@keyframes ear-fl { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+
+/* Tail — origin at right bottom = attachment point */
+.tail-g {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  animation: wag .4s ease-in-out infinite alternate;
+}
+@keyframes wag { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+
+/* ── Footer — iLearn dark footer ───────────────── */
+footer {
+  width: 100%;
+  background: var(--dark);
+  color: rgba(255,255,255,.45);
+  text-align: center;
+  padding: 14px 16px;
+  font-size: .72rem;
+  line-height: 1.8;
+  margin-top: 24px;
+}
+footer strong { color: rgba(255,255,255,.75); }
+
+@media (max-width: 640px) {
+  .nav-menu { display: none; }
+  .navbar   { gap: 12px; padding: 0 12px; }
+  .main-content { padding: 14px; }
+}
