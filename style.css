@@ -134,10 +134,10 @@ body {
 }
 .notice-icon {
   width: 44px; height: 44px;
-  background: var(--blue);
+  background: #e8f0fb;
   border-radius: 6px;
   display: flex; align-items: center; justify-content: center;
-  color: #fff; font-size: 22px;
+  font-size: 24px;
   flex-shrink: 0;
 }
 .notice-title {
@@ -219,7 +219,7 @@ body {
   user-select: none;
   transition: opacity 1.8s ease;
 }
-.paw.show { opacity: .4; }
+.paw.show { opacity: .75; }
 
 /* Dog runner */
 .dog-runner {
